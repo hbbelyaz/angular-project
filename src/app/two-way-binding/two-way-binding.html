@@ -1,0 +1,42 @@
+<app-header />
+
+<main class="binding-page">
+  <section class="binding-card">
+    <p class="eyebrow">Angular · Forms</p>
+    <h1>Two-way binding : [()]</h1>
+    <p class="intro">Deux façons de synchroniser les champs avec le composant parent.</p>
+
+    <form (ngSubmit)="submit()">
+      <div class="field">
+        <label for="email">Email</label>
+        <!-- Équivalent long : [ngModel]="email()" (ngModelChange)="email.set($event)" -->
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          [(ngModel)]="email"
+          required
+        />
+      </div>
+
+      <app-nom-input [(value)]="nom" />
+
+      <button type="submit">Soumettre</button>
+    </form>
+
+    <section class="live-values" aria-live="polite">
+      <h2>Valeurs synchronisées</h2>
+      <p><strong>Nom :</strong> {{ nom() || '—' }}</p>
+      <p><strong>Email :</strong> {{ email() || '—' }}</p>
+    </section>
+
+    @if (submitted(); as data) {
+      <section class="submission" aria-live="polite">
+        <h2>Aperçu de soumission</h2>
+        <p><strong>Nom :</strong> {{ data.nom }}</p>
+        <p><strong>Email :</strong> {{ data.email }}</p>
+      </section>
+    }
+  </section>
+</main>

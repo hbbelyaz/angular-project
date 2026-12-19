@@ -11,6 +11,11 @@ export const routes: Routes = [
     loadComponent: () => import('./task/task').then((module) => module.Task),
   },
   {
+    path: 'form',
+    loadComponent: () =>
+      import('./two-way-binding/two-way-binding').then((module) => module.TwoWayBinding),
+  },
+  {
     path: '',
     component: HomePage,
     pathMatch: 'full',
